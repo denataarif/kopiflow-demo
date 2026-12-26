@@ -1,0 +1,292 @@
+import { DailyTrend, Ingredient, MenuItem, OpnameRecord, SaleRecord, SalesChannel } from '../types';
+
+export const CHANNEL_COMMISSION: Record<SalesChannel, number> = {
+  'Dine-in / Cash': 0,
+  QRIS: 0.007,
+  GoFood: 0.2,
+  GrabFood: 0.2,
+  ShopeeFood: 0.2,
+};
+
+export const INITIAL_INGREDIENTS: Ingredient[] = [
+  {
+    id: 'ing-beans',
+    name: 'Biji Kopi Arabica House Blend',
+    category: 'Kopi & Teh',
+    unit: 'gram',
+    stock: 4200,
+    minStock: 2000,
+    costPerUnit: 240, // Rp 240.000 / kg
+    packLabel: '1 kg',
+    packSize: 1000,
+    supplierName: 'Roastery Nusantara',
+    supplierPhone: '6281234567890',
+  },
+  {
+    id: 'ing-freshmilk',
+    name: 'Susu Fresh Milk Greenfields',
+    category: 'Dairy & Oat',
+    unit: 'ml',
+    stock: 11500,
+    minStock: 10000,
+    costPerUnit: 26, // Rp 26.000 / Liter
+    packLabel: '1 Liter',
+    packSize: 1000,
+    supplierName: 'Distributor Dairy Jaya',
+    supplierPhone: '6281298765432',
+  },
+  {
+    id: 'ing-oatmilk',
+    name: 'Susu Oatside Barista Blend',
+    category: 'Dairy & Oat',
+    unit: 'ml',
+    stock: 3200,
+    minStock: 8000, // KRITIS! Sengaja dibuat kritis untuk demo alert
+    costPerUnit: 42, // Rp 42.000 / Liter
+    packLabel: '1 Liter',
+    packSize: 1000,
+    supplierName: 'Distributor Dairy Jaya',
+    supplierPhone: '6281298765432',
+  },
+  {
+    id: 'ing-aren',
+    name: 'Gula Aren Cair Organik',
+    category: 'Sirup & Pemanis',
+    unit: 'ml',
+    stock: 2600,
+    minStock: 3000, // MENIPIS!
+    costPerUnit: 45, // Rp 45.000 / Liter
+    packLabel: '1 Liter',
+    packSize: 1000,
+    supplierName: 'Gula Aren Banten',
+    supplierPhone: '6281311223344',
+  },
+  {
+    id: 'ing-matcha',
+    name: 'Bubuk Matcha Uji Ceremonial',
+    category: 'Kopi & Teh',
+    unit: 'gram',
+    stock: 650,
+    minStock: 500,
+    costPerUnit: 750, // Rp 75.000 / 100g
+    packLabel: '100 gram',
+    packSize: 100,
+    supplierName: 'Matcha Supply ID',
+    supplierPhone: '6281555667788',
+  },
+  {
+    id: 'ing-hazelnut',
+    name: 'Sirup Hazelnut Monin',
+    category: 'Sirup & Pemanis',
+    unit: 'ml',
+    stock: 1400,
+    minStock: 1400,
+    costPerUnit: 190, // ~Rp 133.000 / 700ml
+    packLabel: '700 ml',
+    packSize: 700,
+    supplierName: 'Horeca Syrup Center',
+    supplierPhone: '6281777889900',
+  },
+  {
+    id: 'ing-cup',
+    name: 'Cup Plastik 12oz + Lid + Sedotan',
+    category: 'Packaging',
+    unit: 'pcs',
+    stock: 95,
+    minStock: 150, // KRITIS!
+    costPerUnit: 1150, // Rp 57.500 / 50 pcs
+    packLabel: '50 pcs',
+    packSize: 50,
+    supplierName: 'Kemasan Cafe Mandiri',
+    supplierPhone: '6281999001122',
+  },
+  {
+    id: 'ing-croissant',
+    name: 'Butter Croissant (Frozen Bake)',
+    category: 'Pastry & Food',
+    unit: 'pcs',
+    stock: 28,
+    minStock: 20,
+    costPerUnit: 12500, // Rp 125.000 / 10 pcs
+    packLabel: '10 pcs',
+    packSize: 10,
+    supplierName: 'Artisan Bakery Supply',
+    supplierPhone: '6281888223344',
+  },
+];
+
+export const INITIAL_MENUS: MenuItem[] = [
+  {
+    id: 'menu-aren',
+    name: 'Es Kopi Susu Gula Aren',
+    category: 'Coffee',
+    sellingPrice: 26000,
+    recipe: [
+      { ingredientId: 'ing-beans', quantity: 18 },
+      { ingredientId: 'ing-freshmilk', quantity: 120 },
+      { ingredientId: 'ing-aren', quantity: 25 },
+      { ingredientId: 'ing-cup', quantity: 1 },
+    ],
+  },
+  {
+    id: 'menu-oatlatte',
+    name: 'Iced Oat Latte',
+    category: 'Coffee',
+    sellingPrice: 34000,
+    recipe: [
+      { ingredientId: 'ing-beans', quantity: 18 },
+      { ingredientId: 'ing-oatmilk', quantity: 160 },
+      { ingredientId: 'ing-cup', quantity: 1 },
+    ],
+  },
+  {
+    id: 'menu-matcha',
+    name: 'Iced Uji Matcha Latte',
+    category: 'Non-Coffee',
+    sellingPrice: 32000,
+    recipe: [
+      { ingredientId: 'ing-matcha', quantity: 6 },
+      { ingredientId: 'ing-freshmilk', quantity: 150 },
+      { ingredientId: 'ing-aren', quantity: 15 },
+      { ingredientId: 'ing-cup', quantity: 1 },
+    ],
+  },
+  {
+    id: 'menu-americano',
+    name: 'Iced Americano',
+    category: 'Coffee',
+    sellingPrice: 22000,
+    recipe: [
+      { ingredientId: 'ing-beans', quantity: 18 },
+      { ingredientId: 'ing-cup', quantity: 1 },
+    ],
+  },
+  {
+    id: 'menu-hazelnut',
+    name: 'Iced Hazelnut Latte',
+    category: 'Coffee',
+    sellingPrice: 30000,
+    recipe: [
+      { ingredientId: 'ing-beans', quantity: 18 },
+      { ingredientId: 'ing-freshmilk', quantity: 140 },
+      { ingredientId: 'ing-hazelnut', quantity: 20 },
+      { ingredientId: 'ing-cup', quantity: 1 },
+    ],
+  },
+  {
+    id: 'menu-croissant',
+    name: 'French Butter Croissant',
+    category: 'Pastry',
+    sellingPrice: 28000,
+    recipe: [{ ingredientId: 'ing-croissant', quantity: 1 }],
+  },
+];
+
+export const INITIAL_SALES: SaleRecord[] = [
+  {
+    id: 'sale-1',
+    timestamp: '08:45',
+    menuId: 'menu-aren',
+    menuName: 'Es Kopi Susu Gula Aren',
+    qty: 18,
+    channel: 'QRIS',
+    grossRevenue: 468000,
+    commissionRate: 0.007,
+    netRevenue: 464724,
+    totalHpp: 174870,
+    profit: 289854,
+  },
+  {
+    id: 'sale-2',
+    timestamp: '10:15',
+    menuId: 'menu-oatlatte',
+    menuName: 'Iced Oat Latte',
+    qty: 11,
+    channel: 'GoFood',
+    grossRevenue: 374000,
+    commissionRate: 0.2,
+    netRevenue: 299200,
+    totalHpp: 134090,
+    profit: 165110,
+  },
+  {
+    id: 'sale-3',
+    timestamp: '11:30',
+    menuId: 'menu-croissant',
+    menuName: 'French Butter Croissant',
+    qty: 9,
+    channel: 'Dine-in / Cash',
+    grossRevenue: 252000,
+    commissionRate: 0,
+    netRevenue: 252000,
+    totalHpp: 112500,
+    profit: 139500,
+  },
+  {
+    id: 'sale-4',
+    timestamp: '13:20',
+    menuId: 'menu-matcha',
+    menuName: 'Iced Uji Matcha Latte',
+    qty: 12,
+    channel: 'GrabFood',
+    grossRevenue: 384000,
+    commissionRate: 0.2,
+    netRevenue: 307200,
+    totalHpp: 122700,
+    profit: 184500,
+  },
+  {
+    id: 'sale-5',
+    timestamp: '15:10',
+    menuId: 'menu-americano',
+    menuName: 'Iced Americano',
+    qty: 14,
+    channel: 'QRIS',
+    grossRevenue: 308000,
+    commissionRate: 0.007,
+    netRevenue: 305844,
+    totalHpp: 76580,
+    profit: 229264,
+  },
+  {
+    id: 'sale-6',
+    timestamp: '16:40',
+    menuId: 'menu-hazelnut',
+    menuName: 'Iced Hazelnut Latte',
+    qty: 8,
+    channel: 'ShopeeFood',
+    grossRevenue: 240000,
+    commissionRate: 0.2,
+    netRevenue: 192000,
+    totalHpp: 103280,
+    profit: 88720,
+  },
+];
+
+export const INITIAL_TREND: DailyTrend[] = [
+  { day: 'Sen', revenue: 1850000, hpp: 590000, profit: 1120000 },
+  { day: 'Sel', revenue: 2120000, hpp: 660000, profit: 1290000 },
+  { day: 'Rab', revenue: 1980000, hpp: 645000, profit: 1185000 },
+  { day: 'Kam', revenue: 2450000, hpp: 750000, profit: 1490000 },
+  { day: 'Jum', revenue: 3150000, hpp: 980000, profit: 1920000 },
+  { day: 'Sab', revenue: 3890000, hpp: 1190000, profit: 2410000 },
+];
+
+export const INITIAL_OPNAME_HISTORY: OpnameRecord[] = [
+  {
+    id: 'opn-1',
+    date: '20 Des 2026',
+    totalItemsChecked: 8,
+    discrepancyCount: 2,
+    estimatedLossRp: 84500,
+    notes: 'Selisih 1.2L Fresh Milk & 120g Arabica (tumpah/kalibrasi pagi)',
+  },
+  {
+    id: 'opn-2',
+    date: '13 Des 2026',
+    totalItemsChecked: 8,
+    discrepancyCount: 1,
+    estimatedLossRp: 34500,
+    notes: 'Selisih 30 pcs Cup 12oz (rusak/penyok)',
+  },
+];
